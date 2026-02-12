@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Gestión Profesional: UGC e Influencers</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Palette: "Digital Growth" - Vibrant & Professional 
+         Primary: #6366f1 (Indigo-500)
+         Secondary: #06b6d4 (Cyan-500)
+         Accent: #f43f5e (Rose-500)
+         Neutral: #1e293b (Slate-800)
+         Background: #f8fafc (Slate-50)
+    -->
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Chart Container Styling - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Flowchart Arrows (CSS Only - No SVG) */
+        .arrow-down::after {
+            content: "▼";
+            display: block;
+            text-align: center;
+            font-size: 24px;
+            color: #94a3b8;
+            margin: 10px 0;
+        }
+        
+        .arrow-right::after {
+            content: "▶";
+            display: inline-block;
+            margin-left: 10px;
+            color: #94a3b8;
+        }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Typography Utilities */
+        .text-gradient {
+            background: linear-gradient(to right, #6366f1, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+    
+    <!-- 
+        Source Material Analysis & Narrative Plan:
+        1. Intro: The problem of unorganized influencer marketing vs. the solution (The Kit).
+        2. The Workflow: Visualizing the steps Contract -> Annex -> Scoring -> ROI.
+        3. Decision Matrix (Scoring): Visualizing the weighted criteria (Doughnut Chart) and Decision Logic (Bar Chart).
+        4. Operational Management: Contract clauses (Grid) and Campaign Tracking.
+        5. Financial Model: Visualizing the Cost Breakdown (Stacked Bar) to explain ROI/COGS formulas.
+        6. Conclusion: Professionalization summary.
+        
+        Visual Choices:
+        - Goal: Compare/Organize.
+        - Charts: Doughnut (Weights), Bar (Thresholds), Stacked Bar (Costs). All Chart.js.
+        - No SVG used. Icons replaced with Unicode or CSS shapes.
+    -->
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Hero Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="font-black text-2xl tracking-tight text-indigo-600">KIT <span class="text-slate-800">UGC</span></div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-500">
+                <a href="#workflow" class="hover:text-indigo-600 transition">Flujo</a>
+                <a href="#decision" class="hover:text-indigo-600 transition">Decisión</a>
+                <a href="#legal" class="hover:text-indigo-600 transition">Legal</a>
+                <a href="#roi" class="hover:text-indigo-600 transition">ROI</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- Introduction -->
+        <section class="text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight text-slate-900">
+                De la Intuición a la <br>
+                <span class="text-gradient">Rentabilidad</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                Gestionar campañas de influencers no debe ser una apuesta. Este sistema profesionaliza tu proceso con contratos sólidos, criterios de decisión objetivos y un modelo financiero claro.
+            </p>
+            <div class="flex justify-center gap-4 pt-4">
+                <div class="bg-indigo-50 px-6 py-3 rounded-full text-indigo-700 font-bold text-sm">Contratos Blindados</div>
+                <div class="bg-cyan-50 px-6 py-3 rounded-full text-cyan-700 font-bold text-sm">Decisiones con Datos</div>
+                <div class="bg-rose-50 px-6 py-3 rounded-full text-rose-700 font-bold text-sm">Control de ROI</div>
+            </div>
+        </section>
+
+        <!-- Section 1: The Decision Matrix (Scoring System) -->
+        <section id="decision" class="scroll-mt-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-bold tracking-wide uppercase">Fase 1: Evaluación</div>
+                    <h2 class="text-3xl font-bold text-slate-900">¿A quién contratar? El Sistema de Puntuación</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        No envíes producto a ciegas. Utiliza este sistema ponderado (0-5) para evaluar objetivamente a cada creador. La decisión no se basa solo en seguidores, sino en el encaje con tu cliente ideal y la capacidad de conversión.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 font-bold mr-2">✓</span>
+                            <span class="text-slate-700">Evita gastos innecesarios en perfiles sin encaje.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-indigo-500 font-bold mr-2">✓</span>
+                            <span class="text-slate-700">Prioriza la calidad del contenido para reutilizarlo en Ads.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Chart: Scoring Weights -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover-card">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Pesos del Criterio de Selección</h3>
+                    <div class="chart-container">
+                        <canvas id="scoringChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-4">El "Encaje Buyer Persona" es el factor crítico (25%).</p>
+                </div>
+            </div>
+
+            <!-- Decision Thresholds visualization -->
+            <div class="mt-12 bg-white p-8 rounded-2xl shadow-md border-l-8 border-indigo-500">
+                <h3 class="text-xl font-bold text-slate-800 mb-6">El Veredicto: ¿GO, TEST o NO-GO?</h3>
+                <p class="text-slate-600 mb-6">Una vez puntuado el perfil, aplica la fórmula: <code>TOTAL = Σ(peso × score)</code>. El resultado dicta la acción inmediata.</p>
+                
+                <div class="chart-container h-64">
+                    <canvas id="verdictChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Legal Framework (Contract) -->
+        <section id="legal" class="bg-slate-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <div class="inline-block px-3 py-1 bg-rose-100 text-rose-800 rounded-full text-xs font-bold tracking-wide uppercase">Fase 2: Seguridad Legal</div>
+                    <h2 class="text-3xl font-bold text-slate-900 mt-4">Contrato Marco + Anexo Operativo</h2>
+                    <p class="text-slate-600 mt-4 text-lg">
+                        La estructura recomendada separa lo legal (Contrato Marco) de lo operativo (Anexo 1). Esto permite agilidad: firmas el marco una vez y solo añades anexos por campaña.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover-card flex flex-col">
+                        <div class="text-4xl mb-4">⚖️</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Derechos de Uso</h3>
+                        <p class="text-slate-600 text-sm flex-grow">
+                            La cláusula crítica (#4). Asegura derechos por <strong>12 meses</strong> para uso orgánico Y pagado (Ads). Sin esto, no puedes escalar.
+                        </p>
+                    </div>
+                     <!-- Card 2 -->
+                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover-card flex flex-col">
+                        <div class="text-4xl mb-4">🔄</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Entregables y Fechas</h3>
+                        <p class="text-slate-600 text-sm flex-grow">
+                            Definidos en el <strong>Anexo 1</strong>. Incluye fechas de borrador, rondas de revisión (máx 1) y fecha final de publicación.
+                        </p>
+                    </div>
+                     <!-- Card 3 -->
+                     <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover-card flex flex-col">
+                        <div class="text-4xl mb-4">📢</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Transparencia (Ads)</h3>
+                        <p class="text-slate-600 text-sm flex-grow">
+                            Obligación legal de etiquetar <code>#publicidad</code> o <code>#ad</code>. Protege a la marca de sanciones y mejora la honestidad.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Process Flow CSS Diagram -->
+                <div class="mt-12 text-center">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6">Flujo de Trabajo Simplificado</h3>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-sm font-semibold">
+                        <div class="bg-white px-6 py-3 rounded-lg border border-slate-300 shadow-sm">
+                            Firma Contrato Marco
+                            <div class="text-xs text-slate-400 font-normal">Una sola vez</div>
+                        </div>
+                        <div class="hidden md:block text-slate-400 text-xl">➔</div>
+                        <div class="md:hidden text-slate-400 text-xl">⬇</div>
+                        
+                        <div class="bg-white px-6 py-3 rounded-lg border border-slate-300 shadow-sm">
+                            Definir Anexo 1
+                            <div class="text-xs text-slate-400 font-normal">Por campaña</div>
+                        </div>
+                        <div class="hidden md:block text-slate-400 text-xl">➔</div>
+                        <div class="md:hidden text-slate-400 text-xl">⬇</div>
+
+                        <div class="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow-md">
+                            Ejecución & Tracking
+                            <div class="text-xs text-indigo-200 font-normal">Envíos y Publicación</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Financial Model (ROI) -->
+        <section id="roi" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Explanation -->
+                <div class="space-y-6 order-2 lg:order-1">
+                    <div class="inline-block px-3 py-1 bg-cyan-100 text-cyan-800 rounded-full text-xs font-bold tracking-wide uppercase">Fase 3: Finanzas</div>
+                    <h2 class="text-3xl font-bold text-slate-900">Modelo ROI y Estructura de Costes</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Muchas marcas fallan al calcular el coste real de una colaboración. No es solo el "Fee". Debes sumar el coste del producto (COGS), envío y gestión interna.
+                    </p>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-slate-800 border-b pb-2">Fórmulas de Éxito</h4>
+                        
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded">
+                            <span class="text-sm font-medium text-slate-600">Coste Total</span>
+                            <span class="font-mono text-sm text-indigo-600 font-bold">COGS + Envío + Fee + Gestión</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded">
+                            <span class="text-sm font-medium text-slate-600">COGS (Default)</span>
+                            <span class="font-mono text-sm text-indigo-600 font-bold">PVP × 0.35</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 p-3 rounded">
+                            <span class="text-sm font-medium text-slate-600">ROAS</span>
+                            <span class="font-mono text-sm text-cyan-600 font-bold">Ingresos / Coste Total</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-500 italic">
+                        *Nota: Si no hay ventas directas inmediatas, valora el "Coste por Asset" (Coste Total / nº vídeos recibidos) para medir la eficiencia de producción.
+                    </p>
+                </div>
+
+                <!-- Chart: Cost Breakdown -->
+                <div class="order-1 lg:order-2 bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover-card">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-4 border-b pb-2">Desglose de Coste: Ejemplo 100€ PVP</h3>
+                    <p class="text-sm text-slate-500 mb-4">Ejemplo visual de cómo se compone el coste real frente al valor percibido del producto.</p>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4: Spreadsheet Implementation -->
+        <section id="tracker" class="bg-indigo-900 text-white -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-16 rounded-t-3xl">
+            <div class="max-w-7xl mx-auto text-center space-y-8">
+                <h2 class="text-3xl font-bold">Implementación Inmediata</h2>
+                <p class="text-indigo-200 max-w-2xl mx-auto text-lg">
+                    Copia la estructura del <a href="https://drive.google.com/drive/folders/10qx7S7wUT7eew93DjfhVkX-91Txkcpwa?usp=drive_link" target="_blank" class="underline decoration-indigo-400 hover:text-white transition-colors">"Collab Tracker" en Excel o Google Sheets</a> para empezar hoy mismo.
+                </p>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-sm whitespace-nowrap">
+                        <thead class="uppercase tracking-wider border-b-2 border-indigo-700 font-bold text-indigo-300">
+                            <tr>
+                                <th scope="col" class="px-6 py-4">@Creator</th>
+                                <th scope="col" class="px-6 py-4">PVP</th>
+                                <th scope="col" class="px-6 py-4">COGS (35%)</th>
+                                <th scope="col" class="px-6 py-4">Fee + Envío</th>
+                                <th scope="col" class="px-6 py-4 bg-indigo-800">Coste Total</th>
+                                <th scope="col" class="px-6 py-4">Ingresos</th>
+                                <th scope="col" class="px-6 py-4 bg-indigo-800">ROAS</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-indigo-800 font-mono text-indigo-100">
+                            <tr class="hover:bg-indigo-800 transition">
+                                <td class="px-6 py-4">@ejemplo_1</td>
+                                <td class="px-6 py-4">100€</td>
+                                <td class="px-6 py-4">35€</td>
+                                <td class="px-6 py-4">15€</td>
+                                <td class="px-6 py-4 font-bold text-white">60€</td>
+                                <td class="px-6 py-4">180€</td>
+                                <td class="px-6 py-4 font-bold text-green-400">3.0x</td>
+                            </tr>
+                            <tr class="hover:bg-indigo-800 transition">
+                                <td class="px-6 py-4">@ejemplo_2</td>
+                                <td class="px-6 py-4">50€</td>
+                                <td class="px-6 py-4">17.5€</td>
+                                <td class="px-6 py-4">10€</td>
+                                <td class="px-6 py-4 font-bold text-white">37.5€</td>
+                                <td class="px-6 py-4">0€</td>
+                                <td class="px-6 py-4 text-red-300">0.0x</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-12 text-center">
+        <p class="text-sm">© 2026 Kit de Gestión UGC. Erick Arévalo López.</p>
+    </footer>
+
+    <!-- Chart Logic -->
+    <script>
+        // --- UTILITY: Label Wrapping Logic (16 char limit) ---
+        function wrapLabels(labels) {
+            return labels.map(label => {
+                if (label.length <= 16) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + " " + words[i]).length <= 16) {
+                        currentLine += " " + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            });
+        }
+
+        // --- GLOBAL: Common Chart Configuration ---
+        Chart.defaults.font.family = "'Roboto', sans-serif";
+        Chart.defaults.color = '#64748b';
+        
+        const commonTooltips = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Scoring Weights (Doughnut) ---
+        const ctxScoring = document.getElementById('scoringChart').getContext('2d');
+        const scoringLabels = [
+            'Encaje Buyer Persona', 
+            'Capacidad Conversión', 
+            'Calidad UGC (Ads)', 
+            'Performance Histórica', 
+            'Engagement Cualitativo', 
+            'Profesionalidad'
+        ];
+        
+        new Chart(ctxScoring, {
+            type: 'doughnut',
+            data: {
+                labels: wrapLabels(scoringLabels),
+                datasets: [{
+                    data: [25, 20, 20, 15, 10, 10],
+                    backgroundColor: [
+                        '#4f46e5', // Indigo 600 (Primary)
+                        '#06b6d4', // Cyan 500
+                        '#f43f5e', // Rose 500
+                        '#8b5cf6', // Violet 500
+                        '#fbbf24', // Amber 400
+                        '#94a3b8'  // Slate 400
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 15,
+                            font: { size: 11 }
+                        }
+                    },
+                    tooltip: commonTooltips
+                },
+                layout: {
+                    padding: 20
+                }
+            }
+        });
+
+        // --- CHART 2: Verdict Thresholds (Bar) ---
+        const ctxVerdict = document.getElementById('verdictChart').getContext('2d');
+        new Chart(ctxVerdict, {
+            type: 'bar',
+            data: {
+                labels: ['NO-GO (<3.2)', 'TEST (3.2 - 3.79)', 'GO (≥3.8)'],
+                datasets: [{
+                    label: 'Puntuación Necesaria',
+                    data: [3.1, 3.7, 5],
+                    backgroundColor: [
+                        '#f43f5e', // Red/Rose
+                        '#fbbf24', // Amber/Warning
+                        '#10b981'  // Emerald/Success
+                    ],
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal bar
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        min: 0,
+                        max: 5,
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltips
+                }
+            }
+        });
+
+        // --- CHART 3: Cost Breakdown (Stacked Bar) ---
+        const ctxCost = document.getElementById('costChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'bar',
+            data: {
+                labels: ['Coste Total Colaboración'],
+                datasets: [
+                    {
+                        label: 'COGS (35%)',
+                        data: [35],
+                        backgroundColor: '#6366f1', // Indigo
+                    },
+                    {
+                        label: 'Envío',
+                        data: [5],
+                        backgroundColor: '#818cf8', // Indigo lighter
+                    },
+                    {
+                        label: 'Fee Creador',
+                        data: [20],
+                        backgroundColor: '#fbbf24', // Amber
+                    },
+                    {
+                        label: 'Gestión Interna',
+                        data: [10],
+                        backgroundColor: '#94a3b8', // Slate
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        stacked: true,
+                        grid: { display: false }
+                    },
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Euros (€)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: commonTooltips,
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
